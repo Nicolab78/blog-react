@@ -6,6 +6,7 @@ import Navbar from './components/Navbar'
 import PostDetail from './components/PostDetail'
 import Register from './auth/Register'
 import Login from './auth/Login'
+import CreatePost from './components/CreatePost'
 
 function Home() {
   const [articles, setArticles] = useState([])
@@ -74,6 +75,7 @@ function App() {
         <Route path="/post/:id" element={<PostDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/create" element={<CreatePost />} />
       </Routes>
     </Router>
   )

@@ -29,16 +29,24 @@ const postController = {
     }
   },
 
-  createPost: async (req, res) => {
-    try {
-      const { title, content, users_id } = req.body;
-      const newPost = await Post.create({ title, content, users_id });
-      res.status(201).json(newPost);
-    } catch (error) {
-      console.error('Erreur lors de la création du post:', error);
-      res.status(500).json({ message: 'Erreur serveur' });
+createPost: async (req, res) => {
+  try {
+    const { title, content } = req.body;
+    const users_id = req.user.userId; // Récupéré depuis le token JWT
+    
+    console.log('users_id depuis token:', users_id); // Debug
+    
+    if (!users_id) {
+      return res.status(400).json({ message: 'Utilisateur non identifié' });
     }
-  },
+    
+    const newPost = await Post.create({ title, content, users_id });
+    res.status(201).json(newPost);
+  } catch (error) {
+    console.error('Erreur lors de la création du post:', error);
+    res.status(500).json({ message: 'Erreur serveur' });
+  }
+},
 
   updatePost: async (req, res) => {
     try {

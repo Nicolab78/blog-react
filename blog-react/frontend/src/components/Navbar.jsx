@@ -43,16 +43,21 @@ function Navbar() {
         </div>
 
         <ul className="navbar-menu">
-          <li className="navbar-item">
-            <Link to="/" className="navbar-link">Accueil</Link>
-          </li>
-          <li className="navbar-item">
-            <a href="#" className="navbar-link">Articles</a>
-          </li>
-          <li className="navbar-item">
-            <a href="#" className="navbar-link">À propos</a>
-          </li>
-        </ul>
+  <li className="navbar-item">
+    <Link to="/" className="navbar-link">Accueil</Link>
+  </li>
+  {user && (
+    <li className="navbar-item">
+      <Link to="/create" className="navbar-link">Créer un article</Link>
+    </li>
+  )}
+  <li className="navbar-item">
+    <a href="#" className="navbar-link">Articles</a>
+  </li>
+  <li className="navbar-item">
+    <a href="#" className="navbar-link">À propos</a>
+  </li>
+</ul>
 
         <div className="navbar-auth">
           {user ? (
