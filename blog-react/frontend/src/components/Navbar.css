@@ -1,19 +1,19 @@
 .navbar {
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 0;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0;
 }
 
 .navbar-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 20px;
 }
 
 .navbar-brand h2 {
@@ -49,15 +49,29 @@
 .navbar-auth {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
-.btn-login, .btn-signup {
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.welcome-text {
+  color: #555;
+  font-weight: 500;
+}
+
+.btn-login, .btn-signup, .btn-logout {
   padding: 0.5rem 1.2rem;
   border: none;
   border-radius: 5px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .btn-login {
@@ -80,6 +94,15 @@
   background: #5a67d8;
 }
 
+.btn-logout {
+  background: #e53e3e;
+  color: white;
+}
+
+.btn-logout:hover {
+  background: #c53030;
+}
+
 @media (max-width: 768px) {
   .navbar-menu {
     display: none;
@@ -87,5 +110,9 @@
   
   .navbar-container {
     padding: 1rem 15px;
+  }
+  
+  .welcome-text {
+    display: none;
   }
 }

@@ -4,6 +4,8 @@ import axios from 'axios'
 import './App.css'
 import Navbar from './components/Navbar'
 import PostDetail from './components/PostDetail'
+import Register from './auth/Register'
+import Login from './auth/Login'
 
 function Home() {
   const [articles, setArticles] = useState([])
@@ -70,6 +72,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/post/:id" element={<PostDetail />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
       </Routes>
     </Router>
   )
