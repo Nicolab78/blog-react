@@ -1,7 +1,7 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-console.log('🔍 Variables d\'environnement chargées:');
+console.log('Variables d\'environnement chargées:');
 console.log('DB_HOST:', process.env.DB_HOST);
 console.log('DB_USER:', process.env.DB_USER);
 console.log('DB_PASSWORD:', process.env.DB_PASSWORD);
@@ -18,10 +18,10 @@ const pool = new Pool({
 
 pool.connect((err, client, release) => {
   if (err) {
-    console.error('❌ Erreur de connexion PostgreSQL:', err.message);
+    console.error('Erreur de connexion PostgreSQL:', err.message);
     console.error('Détails:', err);
   } else {
-    console.log('✅ Connexion PostgreSQL réussie !');
+    console.log('Connexion PostgreSQL réussie !');
     release();
   }
 });
