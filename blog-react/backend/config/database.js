@@ -1,4 +1,3 @@
-// database.js - Configuration de la connexion PostgreSQL avec debug
 const { Pool } = require('pg');
 require('dotenv').config();
 
@@ -9,7 +8,6 @@ console.log('DB_PASSWORD:', process.env.DB_PASSWORD);
 console.log('DB_NAME:', process.env.DB_NAME);
 console.log('DB_PORT:', process.env.DB_PORT);
 
-// Configuration de la connexion
 const pool = new Pool({
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'postgres', 
@@ -18,7 +16,6 @@ const pool = new Pool({
   port: process.env.DB_PORT || 5432,
 });
 
-// Test de connexion
 pool.connect((err, client, release) => {
   if (err) {
     console.error('❌ Erreur de connexion PostgreSQL:', err.message);

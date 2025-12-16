@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import axios from 'axios'
 import './PostDetail.css'
+import Comments from './Comments'
+
 
 function PostDetail() {
   const { id } = useParams()
@@ -61,6 +63,8 @@ useEffect(() => {
             <p>{post.content}</p>
           </div>
         </article>
+
+        <Comments postId={parseInt(id)} />
       </div>
     </div>
   )
